@@ -4,3 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# The site was created via the API, so Netlify didn't auto-install its Next.js runtime.
+# Declared here (unpinned) so SSR, Server Actions and route functions are deployed.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

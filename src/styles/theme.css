@@ -1,0 +1,208 @@
+/*
+ * Kanban design tokens mapped onto Rudiment's --rudi-* variables.
+ * Loaded after `rudiment-ui/styles`. Theme blocks share :root's specificity, so every
+ * colour is set again under [data-theme='dark'] (see Rudiment's theming docs).
+ */
+
+:root {
+  /* Figma palette */
+  --kb-purple: #635fc7;
+  --kb-purple-hover: #a8a4ff;
+  --kb-black: #000112;
+  --kb-very-dark-grey: #20212c;
+  --kb-dark-grey: #2b2c37;
+  --kb-lines-dark: #3e3f4e;
+  --kb-medium-grey: #828fa3;
+  --kb-lines-light: #e4ebfa;
+  --kb-light-grey: #f4f7fd;
+  --kb-white: #ffffff;
+  --kb-red: #ea5555;
+  --kb-red-hover: #ff9898;
+  --kb-card-shadow: 0 4px 6px 0 rgb(54 78 126 / 0.1015);
+  --kb-control-border: rgb(130 143 163 / 0.25);
+
+  /* Semantic */
+  --rudi-font-family-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --rudi-color-brand-primary: var(--kb-purple);
+  --rudi-color-brand-primary-hover: var(--kb-purple-hover);
+  --rudi-color-brand-primary-active: var(--kb-purple);
+  --rudi-color-text-on-brand: var(--kb-white);
+  --rudi-color-text-default: var(--kb-black);
+  --rudi-color-text-subtle: var(--kb-medium-grey);
+  --rudi-color-background-surface: var(--kb-white);
+  --rudi-color-background-surface-base: var(--kb-light-grey);
+  --rudi-color-background-surface-raised: var(--kb-light-grey);
+  --rudi-color-background-surface-sunken: var(--kb-light-grey);
+  --rudi-color-border-default: var(--kb-lines-light);
+  --rudi-color-border-control: var(--kb-control-border);
+  --rudi-color-border-focus: var(--kb-purple);
+  --rudi-color-border-error: var(--kb-red);
+  --rudi-color-feedback-error: var(--kb-red);
+  --rudi-color-feedback-error-text: var(--kb-red);
+  --rudi-color-background-overlay: rgb(0 0 0 / 0.5);
+  --rudi-radius-sm: 4px;
+  --rudi-radius-md: 6px;
+
+  /* Buttons: pill, bold 13px; L = 48px, S = 40px */
+  --rudi-component-button-radius: var(--rudi-radius-full);
+  --rudi-component-button-font-weight: 700;
+  --rudi-component-button-font-size-md: 13px;
+  --rudi-component-button-font-size-lg: 15px;
+  --rudi-component-button-height-md: 40px;
+  --rudi-component-button-padding-y-lg: 14px;
+  --rudi-component-button-secondary-bg: rgb(99 95 199 / 0.1);
+  --rudi-component-button-secondary-hover-bg: rgb(99 95 199 / 0.25);
+  --rudi-component-button-secondary-text: var(--kb-purple);
+  --rudi-component-button-destructive-bg: var(--kb-red);
+  --rudi-component-button-ghost-text: var(--kb-medium-grey);
+  --rudi-component-button-ghost-hover-bg: transparent;
+
+  /* Inputs & select: 40px, 4px radius, 13px */
+  --rudi-component-input-height: 40px;
+  --rudi-component-input-padding-x: 16px;
+  --rudi-component-input-font-size: 13px;
+  --rudi-component-input-border: var(--kb-control-border);
+  --rudi-component-input-hover-border: var(--kb-purple);
+  --rudi-component-input-error-border: var(--kb-red);
+  --rudi-component-input-label-color: var(--kb-medium-grey);
+  --rudi-component-input-label-font-weight: 700;
+  --rudi-component-input-placeholder-color: rgb(0 1 18 / 0.25);
+  --rudi-component-input-bg: transparent;
+  --rudi-component-select-trigger-border: var(--kb-control-border);
+  --rudi-component-select-trigger-hover-border: var(--kb-purple);
+  --rudi-component-select-trigger-bg: transparent;
+  --rudi-component-select-trigger-font-size: 13px;
+  --rudi-component-select-label-color: var(--kb-medium-grey);
+  --rudi-component-select-label-font-weight: 700;
+  --rudi-component-select-popover-bg: var(--kb-white);
+  --rudi-component-select-option-selected-bg: transparent;
+  --rudi-component-select-option-selected-text: var(--kb-purple);
+  --rudi-component-select-option-hover-bg: transparent;
+  --rudi-component-select-option-font-size: 13px;
+
+  /* Checkbox (subtask rows) */
+  --rudi-component-checkbox-control-border: var(--kb-control-border);
+  --rudi-component-checkbox-control-bg: var(--kb-white);
+  --rudi-component-checkbox-label-font-size: 12px;
+
+  /* Dialog: white sheet, 32px padding, Heading L title */
+  --rudi-component-dialog-bg: var(--rudi-color-background-surface);
+  --rudi-component-dialog-padding: 32px;
+  --rudi-component-dialog-gap: 24px;
+  --rudi-component-dialog-title-font-size: 18px;
+  --rudi-component-dialog-title-font-weight: 700;
+  --rudi-component-dialog-body-font-size: 13px;
+  --rudi-component-dialog-max-width-md: 480px;
+
+  /* Menu */
+  --rudi-component-menu-popover-bg: var(--kb-white);
+  --rudi-component-menu-item-text: var(--kb-medium-grey);
+  --rudi-component-menu-item-font-size: 13px;
+  --rudi-component-menu-item-hover-bg: transparent;
+  --rudi-component-menu-item-destructive-text: var(--kb-red);
+  --rudi-component-menu-item-destructive-hover-bg: transparent;
+  --rudi-component-menu-popover-shadow: 0 10px 20px 0 rgb(54 78 126 / 0.25);
+
+  /* Switch: purple track in both positions */
+  --rudi-component-switch-track-bg: var(--kb-purple);
+  --rudi-component-switch-track-bg-on: var(--kb-purple);
+  --rudi-component-switch-track-width: 40px;
+  --rudi-component-switch-track-height: 20px;
+  --rudi-component-switch-thumb-bg: var(--kb-white);
+
+  /* Nav items: pill on the right, Heading M */
+  --rudi-component-nav-item-font-size: 15px;
+  --rudi-component-nav-item-font-weight: 700;
+  --rudi-component-nav-item-active-font-weight: 700;
+  --rudi-component-nav-item-padding-y: 14px;
+  --rudi-component-nav-item-padding-x: 24px;
+  --rudi-component-nav-item-gap: 12px;
+  --rudi-component-nav-item-text-color: var(--kb-medium-grey);
+  --rudi-component-nav-item-icon-color: currentColor;
+  --rudi-component-nav-item-hover-bg: rgb(99 95 199 / 0.1);
+  --rudi-component-nav-item-hover-text: var(--kb-purple);
+  --rudi-component-nav-item-active-bg: var(--kb-purple);
+  --rudi-component-nav-item-active-text: var(--kb-white);
+  --rudi-component-nav-item-active-icon-color: var(--kb-white);
+
+  /* App shell */
+  --rudi-component-app-shell-sidebar-width: 300px;
+  --rudi-component-app-shell-sidebar-padding: 0;
+  --rudi-component-app-shell-sidebar-bg: var(--rudi-color-background-surface);
+  --rudi-component-app-shell-sidebar-border: var(--rudi-color-border-default);
+  --rudi-component-app-shell-main-padding: 24px;
+  --rudi-component-app-shell-main-max-width: none;
+
+  /* Top bar */
+  --rudi-component-top-bar-height: 97px;
+  --rudi-component-top-bar-padding-x: 24px;
+  --rudi-component-top-bar-bg: var(--rudi-color-background-surface);
+  --rudi-component-top-bar-border: var(--rudi-color-border-default);
+
+  /* Kanban: transparent columns, 280px wide, white cards with soft shadow */
+  --rudi-component-kanban-board-gap: 24px;
+  --rudi-component-kanban-column-min-width: 280px;
+  --rudi-component-kanban-column-bg: transparent;
+  --rudi-component-kanban-column-padding: 0;
+  --rudi-component-kanban-card-gap: 20px;
+  --rudi-component-kanban-card-bg: var(--rudi-color-background-surface);
+  --rudi-component-kanban-card-radius: 8px;
+  --rudi-component-kanban-card-padding: 23px 16px;
+  --rudi-component-kanban-card-shadow: var(--kb-card-shadow);
+  --rudi-component-kanban-column-header-color: var(--kb-medium-grey);
+  --rudi-component-kanban-column-header-font-size: 12px;
+  --rudi-component-kanban-column-header-font-weight: 700;
+  --rudi-component-kanban-column-count-bg: transparent;
+  --rudi-component-kanban-column-count-color: var(--kb-medium-grey);
+  --rudi-component-kanban-placeholder-bg: rgb(99 95 199 / 0.1);
+}
+
+[data-theme="dark"] {
+  --rudi-color-text-default: var(--kb-white);
+  --rudi-color-text-subtle: var(--kb-medium-grey);
+  --rudi-color-background-surface: var(--kb-dark-grey);
+  --rudi-color-background-surface-base: var(--kb-very-dark-grey);
+  --rudi-color-background-surface-raised: var(--kb-very-dark-grey);
+  --rudi-color-background-surface-sunken: var(--kb-very-dark-grey);
+  --rudi-color-border-default: var(--kb-lines-dark);
+  --rudi-color-brand-primary: var(--kb-purple);
+  --rudi-color-brand-primary-hover: var(--kb-purple-hover);
+  --rudi-color-text-on-brand: var(--kb-white);
+  --rudi-color-feedback-error: var(--kb-red);
+  --rudi-color-feedback-error-text: var(--kb-red);
+  --rudi-color-border-focus: var(--kb-purple);
+
+  --rudi-component-button-secondary-bg: var(--kb-white);
+  --rudi-component-button-secondary-hover-bg: var(--kb-white);
+  --rudi-component-input-placeholder-color: rgb(255 255 255 / 0.25);
+  --rudi-component-input-label-color: var(--kb-white);
+  --rudi-component-select-label-color: var(--kb-white);
+  --rudi-component-select-popover-bg: var(--kb-very-dark-grey);
+  --rudi-component-checkbox-control-bg: var(--kb-dark-grey);
+  --rudi-component-menu-popover-bg: var(--kb-very-dark-grey);
+  --rudi-component-nav-item-hover-bg: var(--kb-white);
+  --rudi-component-kanban-card-shadow: 0 4px 6px 0 rgb(54 78 126 / 0.1015);
+  --rudi-component-kanban-card-border: transparent;
+  --rudi-component-dialog-bg: var(--rudi-color-background-surface);
+}
+
+body {
+  font-family: var(--rudi-font-family-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 23px;
+  background: var(--rudi-color-background-surface-base);
+  color: var(--rudi-color-text-default);
+}
+
+/* Utility used for labels Rudiment requires but the design hides (see docs/custom-ui.md #5). */
+.kb-sr-label .rudi-input__label,
+.kb-sr-label .rudi-textarea__label,
+.kb-sr-label .rudi-select__label {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

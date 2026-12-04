@@ -10,16 +10,24 @@ first login · drag and drop with keyboard support.
 ## Steps
 - [x] 1. Scaffold Next.js 16 app, install deps, `.mcp.json` (Rudiment MCP), `netlify.toml`, `.gitignore`
 - [x] 2. Git init → private GitHub repo `somecallmejosh/rudiment-kanban`
-- [ ] 3. Netlify site `rudi-kanban` + GitHub continuous deployment
+- [x] 3. Netlify site `rudi-kanban` + GitHub continuous deployment
 - [ ] 4. (User, manual) Enable Identity + autoconfirm in the Netlify UI
-- [ ] 5. Theme tokens, fonts, theme script, app shell, sidebar, hide-sidebar
-- [ ] 6. DB schema, migration, seed data + first-login seeding
-- [ ] 7. Auth: login/signup pages, callback handler, `requireUser`, logout
-- [ ] 8. Board view: kanban DnD (`applyMove` + tests), view-task dialog, subtasks, status
-- [ ] 9. Add/edit/delete board + task dialogs with validation
-- [ ] 10. Responsive (375/768/1440) and light/dark check against Figma
-- [ ] 11. Docs: `docs/custom-ui.md`, README, review section below
+- [x] 5. Theme tokens, fonts, theme script, app shell, sidebar, hide-sidebar
+- [x] 6. DB schema, migration, seed data + first-login seeding
+- [x] 7. Auth: login/signup pages, callback handler, `requireUser`, logout
+- [x] 8. Board view: kanban DnD (`applyMove` + tests), view-task dialog, subtasks, status
+- [x] 9. Add/edit/delete board + task dialogs with validation
+- [x] 10. Responsive (375/768/1440) and light/dark check against Figma
+- [x] 11. Docs: `docs/custom-ui.md`, README, review section below
 - [ ] 12. Push to `main` → deploy → verify in production
 
 ## Review
-_(filled in at the end)_
+- Verified locally (`netlify dev`, dev auth bypass): seeding, view task, subtask toggle, status
+  change, keyboard drag and drop (persisted in Postgres), add-task validation, dark mode,
+  hide/show sidebar, and the 768px and 375px layouts incl. the mobile board switcher.
+- `lint`, `typecheck`, 7 Vitest tests and `next build` pass.
+- Bugs found and fixed while verifying:
+  - dnd-kit hydration mismatch: a static board renders before hydration.
+  - `/` prerendered as a static logged-out redirect: fixed with `connection()` in `getSessionUser`.
+  - The DB client threw at build time without `NETLIFY_DB_URL`: it's now lazy.
+- Open: real Identity sign-up and login can only be tested on Netlify, after step 4.

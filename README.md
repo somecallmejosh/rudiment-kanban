@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rudiment Kanban
 
-## Getting Started
+A kanban task manager built with **Next.js 16** and **[Rudiment UI](https://rudiment-ui.netlify.app)**.
+It is hosted on **Netlify** and uses **Netlify Database** (Postgres, through Drizzle) and
+**Netlify Identity** (auth).
 
-First, run the development server:
+- Production: https://rudi-kanban.netlify.app
+- Design: Figma "kanban-task-management-web-app"
+- Custom UI built outside Rudiment, and why: [`docs/custom-ui.md`](docs/custom-ui.md)
+
+## Features
+
+- Email sign-up and log-in with Netlify Identity. Each user sees only their own boards.
+- New accounts get three sample boards once, on first login.
+- Boards: create, rename, add/remove/reorder columns, delete.
+- Tasks: create, edit, delete, subtasks with checkboxes, change status.
+- Drag and drop within and between columns, by mouse or keyboard (Space, then arrow keys).
+- Light and dark themes; a hideable sidebar; mobile, tablet and desktop layouts.
+
+## Stack
+
+| Concern | Choice |
+| --- | --- |
+| UI | `rudiment-ui` components, themed via `--rudi-*` tokens (`src/styles/theme.css`); Tailwind v4 for layout glue |
+| Data | `@netlify/database` + `drizzle-orm@beta` (`drizzle-orm/netlify-db`), schema in `src/db/schema.ts` |
+| Mutations | Server Actions in `src/app/actions/kanban.ts`; every query checks board ownership |
+| Auth | `@netlify/identity`; `requireUser()` in `src/lib/auth.ts` |
+| Tests | Vitest (`src/lib/kanban.test.ts`) |
+
+## Local development
+
+Prerequisites:
+- Node 22.
+- The Netlify CLI, logged in and linked to the site (`netlify link`).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local        # DEV_AUTH_BYPASS=1
+netlify dev                       # http://localhost:8888, starts a local Postgres
+netlify database migrations apply # first run, and after adding migrations
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**Auth in local dev.** Netlify Identity doesn't run under `netlify dev`. With
+`DEV_AUTH_BYPASS=1`, `requireUser()` returns a fixed `dev-user` instead. This only works when
+`NODE_ENV=development`, so production builds can never use it. Test real sign-up and login on a
+deploy preview.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Database changes
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Edit `src/db/schema.ts`.
+2. Run `npx drizzle-kit generate --name <change>`. It writes SQL into
+   `netlify/database/migrations/`.
+3. Run `netlify database migrations apply` locally, then commit the migration.
+4. Netlify applies the migration on the next deploy.
 
-## Learn More
+Never run `drizzle-kit push` or `drizzle-kit migrate` against the hosted database, and never
+edit a migration that has already been applied.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Script | Does |
+| --- | --- |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm test` | Vitest |
+| `npm run build` | Production build |
+| `npm run icons` | Re-bundles Iconify icons used in `src` into `src/rudiment-icons.json`; run after adding an icon |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
+The GitHub repo is linked to the Netlify site `rudi-kanban`, so every push to `main` deploys to
+production. `NETLIFY_DB_URL` is injected by Netlify, and no other environment variables are
+needed.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+One-time setup in the Netlify UI:
+1. Enable Identity: https://app.netlify.com/projects/rudi-kanban/identity
+2. Turn on autoconfirm (Identity → Emails → Confirmation template), so new users are logged in
+   right after sign-up.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Rudiment MCP server
+
+`.mcp.json` registers Rudiment's MCP server (`npx --no rudiment-ui-mcp`), which ships inside the
+`rudiment-ui` package. Claude Code picks it up in this folder, and `/mcp` shows its status.

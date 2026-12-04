@@ -1,0 +1,432 @@
+/*
+ * Layout overrides and the custom pieces Rudiment doesn't cover.
+ * Each numbered block is explained in docs/custom-ui.md.
+ */
+
+/* ---------- #1 App shell: design breakpoints and a hideable sidebar ---------- */
+
+.kb-shell {
+  height: 100dvh;
+  overflow: hidden;
+}
+.kb-shell .rudi-app-shell__sidebar {
+  height: 100dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0;
+  border-inline-end: 1px solid var(--rudi-color-border-default);
+}
+.kb-shell .rudi-app-shell__content {
+  height: 100dvh;
+  min-width: 0;
+}
+.kb-shell .rudi-app-shell__main {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.kb-shell .rudi-app-shell__main-inner {
+  height: 100%;
+}
+
+/* Rudiment turns the sidebar into a drawer below 900px. The design keeps it inline from
+   768px (tablet) and replaces it with a board-switcher dialog below that. */
+@media (max-width: 900px) {
+  .kb-shell .rudi-app-shell__sidebar {
+    position: sticky;
+    transform: none;
+    visibility: visible;
+    box-shadow: none;
+  }
+}
+@media (max-width: 79.99rem) {
+  .kb-shell {
+    --rudi-component-app-shell-sidebar-width: 261px;
+  }
+}
+@media (max-width: 47.99rem) {
+  .kb-shell .rudi-app-shell__sidebar,
+  .kb-shell .rudi-app-shell__backdrop {
+    display: none;
+  }
+}
+.kb-shell[data-sidebar="hidden"] .rudi-app-shell__sidebar {
+  display: none;
+}
+
+/* Floating "show sidebar" tab, bottom-left */
+.kb-show-sidebar {
+  position: fixed;
+  left: 0;
+  bottom: 32px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 48px;
+  border: 0;
+  border-radius: 0 100px 100px 0;
+  background: var(--kb-purple);
+  color: var(--kb-white);
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+.kb-show-sidebar:hover {
+  background: var(--kb-purple-hover);
+}
+.kb-show-sidebar:focus-visible {
+  outline: 2px solid var(--kb-purple);
+  outline-offset: 2px;
+}
+@media (max-width: 47.99rem) {
+  .kb-show-sidebar {
+    display: none;
+  }
+}
+
+/* Sidebar nav items: full-bleed pill on the right edge, per the design */
+.kb-shell .rudi-nav-item {
+  width: calc(100% - 24px);
+  border-radius: 0 100px 100px 0;
+}
+.kb-board-list .rudi-nav-item {
+  justify-content: flex-start;
+}
+
+/* Header heights follow the design: 64 / 81 / 97px */
+.kb-shell .rudi-top-bar {
+  --rudi-component-top-bar-height: 64px;
+  --rudi-component-top-bar-padding-x: 16px;
+}
+@media (min-width: 48rem) {
+  .kb-shell .rudi-top-bar {
+    --rudi-component-top-bar-height: 81px;
+    --rudi-component-top-bar-padding-x: 24px;
+  }
+}
+@media (min-width: 80rem) {
+  .kb-shell .rudi-top-bar {
+    --rudi-component-top-bar-height: 97px;
+  }
+}
+
+/* ---------- #2 Column headers: coloured dot, uppercase, "(n)" count ---------- */
+
+.kb-board .rudi-kanban__column-header {
+  justify-content: flex-start;
+  gap: 4px;
+  /* Column flex gap (20px) + 4px = the design's 24px between header and first card */
+  padding-bottom: 4px;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+}
+.kb-board .rudi-kanban__column-header::before {
+  content: "";
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-inline-end: 8px;
+  border-radius: 50%;
+  background: var(--kb-dot, #49c4e5);
+}
+.kb-board .rudi-kanban__column:nth-child(6n + 2) { --kb-dot: #8471f2; }
+.kb-board .rudi-kanban__column:nth-child(6n + 3) { --kb-dot: #67e2ae; }
+.kb-board .rudi-kanban__column:nth-child(6n + 4) { --kb-dot: #e5a449; }
+.kb-board .rudi-kanban__column:nth-child(6n + 5) { --kb-dot: #e549b4; }
+.kb-board .rudi-kanban__column:nth-child(6n + 6) { --kb-dot: #49e5d6; }
+.kb-board .rudi-kanban__column-title,
+.kb-board .rudi-kanban__column-count {
+  letter-spacing: inherit;
+}
+.kb-board .rudi-kanban__column-count {
+  min-width: 0;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+.kb-board .rudi-kanban__column-count::before { content: "("; }
+.kb-board .rudi-kanban__column-count::after { content: ")"; }
+
+/* Fixed 280px columns; the wrapper owns horizontal scrolling so the ghost column scrolls too. */
+.kb-board {
+  display: flex;
+  gap: 24px;
+  height: 100%;
+  min-width: max-content;
+}
+.kb-board .rudi-kanban {
+  overflow: visible;
+  padding: 0;
+}
+.kb-board .rudi-kanban__column {
+  flex: 0 0 280px;
+  outline-offset: 4px;
+}
+.kb-board .rudi-kanban__column-body {
+  min-height: 120px;
+}
+
+/* Cards: whole surface is a button (#4); the grip stays for dragging. */
+.kb-card.rudi-kanban__card {
+  padding: 0;
+  align-items: stretch;
+  gap: 0;
+}
+.kb-card .rudi-kanban__card-handle {
+  margin: 0;
+  width: 28px;
+  height: auto;
+  padding-inline-start: 8px;
+  border-radius: 8px 0 0 8px;
+}
+.kb-card .rudi-kanban__card-content {
+  display: flex;
+}
+.kb-card-open {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding: 23px 16px 23px 4px;
+  cursor: pointer;
+  border-radius: 0 8px 8px 0;
+}
+.kb-card-open:focus-visible {
+  outline: 2px solid var(--kb-purple);
+  outline-offset: -2px;
+}
+.kb-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 19px;
+  color: var(--rudi-color-text-default);
+}
+.kb-card-open:hover .kb-card-title {
+  color: var(--kb-purple);
+}
+.kb-card-meta {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 15px;
+  color: var(--kb-medium-grey);
+}
+
+/* ---------- #3 "+ New Column" ghost column ---------- */
+
+.kb-new-column {
+  all: unset;
+  box-sizing: border-box;
+  flex: 0 0 280px;
+  margin-top: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+  color: var(--kb-medium-grey);
+  cursor: pointer;
+  background: linear-gradient(180deg, #e9effa 0%, rgb(233 239 250 / 0.5) 100%);
+  transition: color 150ms ease;
+}
+[data-theme="dark"] .kb-new-column {
+  background: linear-gradient(180deg, rgb(43 44 55 / 0.25) 0%, rgb(43 44 55 / 0.125) 100%);
+}
+.kb-new-column:hover {
+  color: var(--kb-purple);
+}
+.kb-new-column:focus-visible {
+  outline: 2px solid var(--kb-purple);
+}
+
+/* ---------- Dialog details ---------- */
+
+.kb-dialog .rudi-dialog__title {
+  color: var(--rudi-color-text-default);
+  line-height: 23px;
+}
+.kb-dialog--danger .rudi-dialog__title {
+  color: var(--kb-red);
+}
+.kb-dialog .rudi-dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.kb-dialog .rudi-dialog__footer {
+  display: flex;
+  gap: 16px;
+}
+.kb-dialog .rudi-dialog__footer > * {
+  flex: 1;
+}
+.kb-dialog .rudi-button {
+  width: 100%;
+}
+
+/* Subtask rows in the view-task dialog */
+.kb-subtask {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 12px;
+  border-radius: 4px;
+  background: var(--rudi-color-background-surface-base);
+  transition: background-color 150ms ease;
+}
+.kb-subtask:hover {
+  background: rgb(99 95 199 / 0.25);
+}
+.kb-subtask .rudi-checkbox__label {
+  font-weight: 700;
+  color: var(--rudi-color-text-default);
+}
+.kb-subtask--done .rudi-checkbox__label {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+/* Field label row ("Subtasks", "Board Columns") styled like Rudiment's input labels */
+.kb-field-label {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 15px;
+  color: var(--rudi-component-input-label-color);
+}
+
+/* Destructive hover colour from the design */
+.rudi-button--destructive:hover {
+  background: var(--kb-red-hover);
+}
+
+/* View-task dialog: the ⋮ menu sits in the header row, left of Rudiment's close button. */
+.kb-dialog--view {
+  position: relative;
+}
+.kb-dialog--view .rudi-dialog__title {
+  padding-inline-end: 44px;
+}
+.kb-dialog-menu {
+  position: absolute;
+  top: 28px;
+  right: 72px;
+}
+
+/* "+ Create New Board" is a purple action in the design */
+.kb-create-board.rudi-nav-item,
+.kb-create-board.rudi-nav-item .rudi-nav-item__icon {
+  color: var(--kb-purple);
+}
+
+/* Sidebar text links (Hide Sidebar, Log Out) */
+.kb-sidebar-link {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: calc(100% - 24px);
+  padding: 14px 24px;
+  border-radius: 0 100px 100px 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 19px;
+  color: var(--kb-medium-grey);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.kb-sidebar-link:hover {
+  background: rgb(99 95 199 / 0.1);
+  color: var(--kb-purple);
+}
+[data-theme="dark"] .kb-sidebar-link:hover {
+  background: var(--kb-white);
+}
+.kb-sidebar-link:focus-visible {
+  outline: 2px solid var(--kb-purple);
+  outline-offset: -2px;
+}
+
+/* Header */
+.kb-header .rudi-top-bar__start {
+  min-width: 0;
+  flex: 1;
+}
+.kb-header-logo {
+  align-items: center;
+  height: 81px;
+  padding-inline-end: 24px;
+  margin-block: -24px;
+  border-inline-end: 1px solid var(--rudi-color-border-default);
+}
+@media (min-width: 80rem) {
+  .kb-header-logo {
+    height: 97px;
+    padding-inline-end: 32px;
+  }
+}
+.kb-switcher-trigger {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 23px;
+  color: var(--rudi-color-text-default);
+  cursor: pointer;
+}
+.kb-switcher-trigger .rudi-icon,
+.kb-switcher-trigger svg {
+  color: var(--kb-purple);
+}
+@media (min-width: 48rem) {
+  .kb-switcher-trigger {
+    display: none;
+  }
+}
+.kb-switcher-trigger:focus-visible {
+  outline: 2px solid var(--kb-purple);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+@media (max-width: 47.99rem) {
+  .kb-add-task.rudi-button {
+    min-height: 32px;
+    height: 32px;
+    padding: 0 18px;
+    font-size: 18px;
+  }
+}
+
+/* Mobile board switcher: a dialog pinned under the header, per the design */
+.kb-switcher.rudi-dialog {
+  align-self: flex-start;
+  margin-top: 80px;
+  max-width: 264px;
+  padding: 16px 0;
+}
+.kb-switcher .rudi-dialog__header {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.kb-switcher .rudi-dialog__body {
+  gap: 16px;
+}
+
+/* Empty board state */
+.kb-empty .rudi-empty-state__title,
+.kb-empty h2 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 23px;
+  color: var(--kb-medium-grey);
+}

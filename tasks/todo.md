@@ -9,7 +9,7 @@ first login · drag and drop with keyboard support.
 
 ## Steps
 - [x] 1. Scaffold Next.js 16 app, install deps, `.mcp.json` (Rudiment MCP), `netlify.toml`, `.gitignore`
-- [ ] 2. Git init → private GitHub repo `somecallmejosh/rudiment-kanban`
+- [x] 2. Git init → private GitHub repo `somecallmejosh/rudiment-kanban`
 - [ ] 3. Netlify site `rudi-kanban` + GitHub continuous deployment
 - [ ] 4. (User, manual) Enable Identity + autoconfirm in the Netlify UI
 - [ ] 5. Theme tokens, fonts, theme script, app shell, sidebar, hide-sidebar

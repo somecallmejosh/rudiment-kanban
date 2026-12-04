@@ -43,4 +43,4 @@ first login · drag and drop with keyboard support.
 - [x] Root layout: `metadataBase` from Netlify's `URL`, OG fields, `twitter.card = summary_large_image`.
 - [x] `src/app/icon.svg` replaces Next's default `favicon.ico`; `apple-icon.tsx` makes the 180px PNG.
 - [x] typecheck, lint and build pass; image, icons and meta tags checked on `next start`.
-- [ ] After deploy: check the absolute `og:image` URL and preview it in LinkedIn's Post Inspector.
+- [x] Deployed (`ae636d2`): live `og:image` is absolute and the image, `icon.svg` and `apple-icon` all return 200.

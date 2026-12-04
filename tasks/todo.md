@@ -19,7 +19,7 @@ first login · drag and drop with keyboard support.
 - [x] 9. Add/edit/delete board + task dialogs with validation
 - [x] 10. Responsive (375/768/1440) and light/dark check against Figma
 - [x] 11. Docs: `docs/custom-ui.md`, README, review section below
-- [ ] 12. Push to `main` → deploy → verify in production
+- [x] 12. Push to `main` → deploy → verify in production
 
 ## Review
 - Verified locally (`netlify dev`, dev auth bypass): seeding, view task, subtask toggle, status
@@ -30,4 +30,8 @@ first login · drag and drop with keyboard support.
   - dnd-kit hydration mismatch: a static board renders before hydration.
   - `/` prerendered as a static logged-out redirect: fixed with `connection()` in `getSessionUser`.
   - The DB client threw at build time without `NETLIFY_DB_URL`: it's now lazy.
-- Open: real Identity sign-up and login can only be tested on Netlify, after step 4.
+- Production: the first deploy served only 404s. The API-created site never got Netlify's
+  Next.js runtime, so `@netlify/plugin-nextjs` is now declared in `netlify.toml`. Signed-out `/`
+  now redirects to `/login`, and migration `20261204224535_init` is applied.
+- Open: step 4 (Identity + autoconfirm), then test sign-up, seeding and per-user isolation in
+  production.

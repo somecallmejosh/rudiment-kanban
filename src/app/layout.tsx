@@ -9,9 +9,16 @@ const jakarta = Plus_Jakarta_Sans({
   weight: ["500", "700"],
 });
 
+const description = "Kanban task management built with Rudiment UI";
+
 export const metadata: Metadata = {
+  // Netlify sets URL at build time; social cards need absolute image URLs.
+  metadataBase: new URL(process.env.URL ?? "http://localhost:3000"),
   title: "Kanban",
-  description: "Kanban task management built with Rudiment UI",
+  description,
+  openGraph: { title: "Kanban", description, siteName: "Kanban", type: "website" },
+  // X reads og:image when there's no twitter:image; this asks for the large card.
+  twitter: { card: "summary_large_image", title: "Kanban", description },
 };
 
 /**

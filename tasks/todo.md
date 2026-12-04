@@ -35,3 +35,12 @@ first login · drag and drop with keyboard support.
   now redirects to `/login`, and migration `20261204224535_init` is applied.
 - Open: step 4 (Identity + autoconfirm), then test sign-up, seeding and per-user isolation in
   production.
+
+## Social card + favicon (2026-12-04)
+- [x] `src/app/opengraph-image.tsx`: 1200×630 card, prerendered at build. It shows the kanban mark, a
+  board illustration and "Designed with rudiment/ui" with Rudiment's mark. Fonts are vendored in
+  `src/app/_og/`; their loader is `"use cache"`, otherwise cacheComponents makes the route dynamic.
+- [x] Root layout: `metadataBase` from Netlify's `URL`, OG fields, `twitter.card = summary_large_image`.
+- [x] `src/app/icon.svg` replaces Next's default `favicon.ico`; `apple-icon.tsx` makes the 180px PNG.
+- [x] typecheck, lint and build pass; image, icons and meta tags checked on `next start`.
+- [ ] After deploy: check the absolute `og:image` URL and preview it in LinkedIn's Post Inspector.

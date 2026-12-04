@@ -20,32 +20,33 @@ const C = {
   rudiRed: "#e5322d",
 };
 
+// Short one-line cards: LinkedIn shows the card at ~550px wide, so every label must
+// survive a ~2.2x downscale (smallest text here is 17px, about 8px on LinkedIn).
 const COLUMNS = [
   {
     name: "TODO",
     dot: "#49c4e5",
     tasks: [
-      ["Build UI for onboarding flow", "0 of 3 subtasks"],
-      ["Add search endpoints", "1 of 2 subtasks"],
-      ["Add account management", "0 of 3 subtasks"],
+      ["Search API", "0 of 3 subtasks"],
+      ["Billing", "1 of 2 subtasks"],
+      ["Roadmap", "0 of 2 subtasks"],
     ],
   },
   {
     name: "DOING",
     dot: "#8471f2",
     tasks: [
-      ["Design settings page", "1 of 3 subtasks"],
-      ["Review early feedback", "2 of 4 subtasks"],
-      ["Add dark mode toggle", "1 of 2 subtasks"],
+      ["Settings", "1 of 3 subtasks"],
+      ["Dark mode", "2 of 4 subtasks"],
+      ["Sign-up", "1 of 2 subtasks"],
     ],
   },
   {
     name: "DONE",
     dot: "#67e2ae",
     tasks: [
-      ["Conduct user interviews", "3 of 3 subtasks"],
-      ["Create wireframes", "2 of 2 subtasks"],
-      ["Market research", "1 of 1 subtasks"],
+      ["Interviews", "3 of 3 subtasks"],
+      ["Wireframes", "2 of 2 subtasks"],
     ],
   },
 ] as const;
@@ -77,9 +78,9 @@ function Board() {
     <div
       style={{
         display: "flex",
-        gap: 20,
-        padding: 28,
-        width: 500,
+        gap: 16,
+        padding: 24,
+        width: 588,
         height: 470,
         background: "#191a23",
         border: `1px solid ${C.line}`,
@@ -87,10 +88,10 @@ function Board() {
       }}
     >
       {COLUMNS.map((col) => (
-        <div key={col.name} style={{ display: "flex", flexDirection: "column", gap: 16, flex: 1 }}>
+        <div key={col.name} style={{ display: "flex", flexDirection: "column", gap: 18, flexGrow: 1, flexBasis: 0, minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <div style={{ width: 12, height: 12, borderRadius: 6, background: col.dot }} />
-            <div style={{ fontFamily: "Mono", fontSize: 13, letterSpacing: 2, color: C.grey }}>
+            <div style={{ width: 16, height: 16, borderRadius: 8, background: col.dot }} />
+            <div style={{ fontFamily: "Mono", fontSize: 18, letterSpacing: 1.5, color: C.grey }}>
               {`${col.name} (${col.tasks.length})`}
             </div>
           </div>
@@ -100,15 +101,15 @@ function Board() {
               style={{
                 display: "flex",
                 flexDirection: "column",
-                gap: 8,
-                padding: "18px 14px",
+                gap: 10,
+                padding: "22px 16px",
                 background: C.panel,
-                borderRadius: 10,
+                borderRadius: 12,
                 boxShadow: "0 4px 6px rgb(54 78 126 / 0.1)",
               }}
             >
-              <div style={{ fontSize: 16, fontWeight: 700, lineHeight: 1.3, color: C.white }}>{title}</div>
-              <div style={{ fontSize: 12, fontWeight: 700, color: C.grey }}>{sub}</div>
+              <div style={{ fontSize: 23, fontWeight: 700, lineHeight: 1.2, color: C.white }}>{title}</div>
+              <div style={{ fontSize: 17, fontWeight: 700, color: C.grey }}>{sub}</div>
             </div>
           ))}
         </div>
@@ -141,16 +142,16 @@ export default async function Image() {
           justifyContent: "space-between",
           width: "100%",
           height: "100%",
-          padding: "0 72px",
+          padding: "0 64px",
           background: C.bg,
           fontFamily: "Jakarta",
           color: C.white,
         }}
       >
-        <div style={{ display: "flex", flexDirection: "column", width: 520, height: 470, justifyContent: "space-between" }}>
+        <div style={{ display: "flex", flexDirection: "column", width: 452, height: 470, justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <KanbanMark scale={1.5} />
-            <div style={{ fontSize: 44, fontWeight: 700, letterSpacing: -1.3, lineHeight: 1 }}>kanban</div>
+            <KanbanMark scale={1.7} />
+            <div style={{ fontSize: 50, fontWeight: 700, letterSpacing: -1.5, lineHeight: 1 }}>kanban</div>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
@@ -158,17 +159,17 @@ export default async function Image() {
               <span>Drag it. Drop it.&nbsp;</span>
               <span style={{ color: "#a8a4ff" }}>Ship it.</span>
             </div>
-            <div style={{ fontSize: 24, fontWeight: 500, lineHeight: 1.45, color: C.grey }}>
-              Boards, columns and subtasks, with keyboard drag and drop and dark mode.
+            <div style={{ fontSize: 28, fontWeight: 500, lineHeight: 1.4, color: "#a6b0bf" }}>
+              Boards, tasks and subtasks, with drag and drop.
             </div>
           </div>
 
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div style={{ fontSize: 20, fontWeight: 500, color: C.grey }}>Designed with</div>
-            <RudiMark size={36} />
+            <div style={{ fontSize: 24, fontWeight: 500, color: "#a6b0bf" }}>Designed with</div>
+            <RudiMark size={44} />
             <div style={{ display: "flex", alignItems: "baseline", gap: 6 }}>
-              <div style={{ fontSize: 26, fontWeight: 700, letterSpacing: -0.5 }}>rudiment</div>
-              <div style={{ fontFamily: "Mono", fontSize: 18, color: C.grey }}>/ui</div>
+              <div style={{ fontSize: 32, fontWeight: 700, letterSpacing: -0.6 }}>rudiment</div>
+              <div style={{ fontFamily: "Mono", fontSize: 22, color: "#a6b0bf" }}>/ui</div>
             </div>
           </div>
         </div>

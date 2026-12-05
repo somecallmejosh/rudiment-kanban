@@ -1,6 +1,6 @@
 # Rudiment Kanban — task tracker
 
-Plan: Next.js 16 + Rudiment UI kanban app (Figma `dIVV9moaT4GxrCs349De1r`) on Netlify
+Plan: Next.js 16 + Rudiment UI kanban app (Frontend Mentor Figma design) on Netlify
 (site `rudi-kanban`), Netlify Database (Postgres + Drizzle) and Netlify Identity. Private repo
 `somecallmejosh/rudiment-kanban`, auto-deploy on push to `main`.
 
